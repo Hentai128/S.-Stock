@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<title>سان استوک | فروشگاه لپ‌تاپ و کنسول</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
+:root{--blue:#1f4fff;--blue-d:#0f2fb8;--violet:#6a2cff;--navy:#0b1020;--orange:#ff6a1f;--yellow:#ffc21a;--green:#12b76a;--ink:#141a2b;--muted:#5d6678;--line:#e3e8f3;--bg:#f2f5fc;--shadow:0 14px 34px rgba(20,40,120,.16);--grad:linear-gradient(135deg,#1f4fff,#6a2cff);--grad2:linear-gradient(135deg,#ff6a1f,#ff2e63)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0}.container{width:min(1220px,94%);margin:auto}
+img{max-width:100%}
+/* topbar */
+.topbar{height:36px;background:var(--navy);color:#c5cee6;font-size:11px;display:flex;align-items:center}.topbar .container{display:flex;justify-content:space-between;gap:12px}.topbar b{color:var(--yellow)}
+/* header */
+.header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);box-shadow:0 6px 20px rgba(20,40,120,.06)}
+.headrow{height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;color:var(--blue-d);font-size:22px;white-space:nowrap}
+.logoicon{width:46px;height:46px;border-radius:15px;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:25px;box-shadow:0 10px 22px rgba(31,79,255,.45)}
+.logo small{display:block;font-size:9px;color:var(--muted);font-weight:600;margin-top:-4px}
+.desktoplinks{display:flex;gap:26px;color:#2b3550;font-size:13px;font-weight:700}.desktoplinks a{position:relative;padding:6px 0}.desktoplinks a:after{content:"";position:absolute;bottom:0;right:0;width:0;height:3px;border-radius:3px;background:var(--grad);transition:.25s}.desktoplinks a:hover:after{width:100%}.desktoplinks a:hover{color:var(--blue)}
+.searchbox{flex:1;max-width:340px;display:flex;align-items:center;background:#eaf0ff;border:2px solid transparent;border-radius:16px;padding:0 14px;height:44px;transition:.2s}.searchbox:focus-within{border-color:var(--blue);background:#fff}.searchbox input{flex:1;border:0;background:none;outline:none;font:inherit;font-size:12px;color:var(--ink)}.searchbox span{color:var(--blue);font-size:18px}
+.headtools{display:flex;gap:9px;align-items:center}
+.tool{width:44px;height:44px;border-radius:15px;background:#eaf0ff;color:var(--blue-d);font-size:20px;display:grid;place-items:center;font-weight:800}
+.tool.cart{background:var(--grad);color:#fff;position:relative;box-shadow:0 8px 18px rgba(31,79,255,.4)}
+.count{position:absolute;top:-6px;left:-6px;background:var(--orange);color:#fff;border:2px solid #fff;border-radius:50%;width:20px;height:20px;font-size:10px;display:grid;place-items:center;font-weight:800}
+.menu-toggle{display:none}
+.notice{background:var(--grad2);color:#fff;padding:9px 0;text-align:center;font-size:12px;font-weight:600}.notice b{font-weight:900}
+/* stories */
+.stories{padding:26px 0 8px}.storyrow{display:flex;gap:22px;overflow:auto;scrollbar-width:none;padding:6px 2px}.storyrow::-webkit-scrollbar{display:none}
+.story{flex:0 0 92px;text-align:center;background:none;color:#2b3550;padding:0}
+.storypic{width:80px;height:80px;margin:auto auto 8px;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,var(--blue),var(--violet),var(--orange),var(--yellow),var(--blue));transition:.25s;animation:spin 8s linear infinite}
+.story:hover .storypic{transform:translateY(-4px) scale(1.05)}
+.storypic span{height:100%;width:100%;border-radius:50%;border:3px solid #fff;display:grid;place-items:center;background:#fff;font-size:31px;animation:spin 8s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.story label{font-size:11px;font-weight:700;white-space:nowrap}
+/* hero */
+.hero{padding:14px 0 18px}
+.hero-slide{min-height:360px;border-radius:30px;overflow:hidden;position:relative;background:radial-gradient(circle at 20% 20%,#6a2cff 0,transparent 45%),radial-gradient(circle at 85% 90%,#ff6a1f55 0,transparent 40%),linear-gradient(120deg,#0b1020,#16245e 60%,#1f3ccf);display:flex;align-items:center;padding:42px 6%;box-shadow:var(--shadow);color:#fff}
+.hero-slide:before{content:"";position:absolute;width:480px;height:480px;border-radius:50%;border:2px dashed rgba(255,255,255,.18);left:5%;top:-160px;animation:spin 40s linear infinite}
+.hero-copy{position:relative;z-index:2;max-width:52%}
+.hero-tag{background:var(--yellow);color:#241a00;border-radius:30px;padding:7px 15px;font-size:12px;font-weight:900;display:inline-block}
+.hero h1{font-size:clamp(28px,4.4vw,50px);line-height:1.5;margin:14px 0 8px;font-weight:900}.hero h1 em{font-style:normal;background:linear-gradient(90deg,#ffc21a,#ff6a1f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:13px;color:#cdd7f5;line-height:2.1;margin:0 0 20px;max-width:420px}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--grad2);color:#fff;padding:13px 24px;border-radius:30px;font-size:13px;font-weight:800;box-shadow:0 12px 26px rgba(255,70,60,.45);transition:.2s}.cta:hover{transform:translateY(-3px)}
+.cta.ghost{background:rgba(255,255,255,.14);box-shadow:none;border:1px solid rgba(255,255,255,.35);margin-right:8px}
+.hero-stats{display:flex;gap:26px;margin-top:26px}.hero-stats div b{display:block;font-size:22px;color:var(--yellow);font-weight:900}.hero-stats div span{font-size:11px;color:#b9c5ea}
+.hero-art{position:absolute;left:3%;bottom:0;width:46%;height:100%;display:flex;align-items:center;justify-content:center}
+.hero-art img{width:100%;height:92%;object-fit:cover;border-radius:24px;transform:rotate(-3deg);box-shadow:0 30px 50px rgba(0,0,0,.5);border:3px solid rgba(255,255,255,.25);animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:rotate(-3deg) translateY(-12px)}}
+.hero-chip{position:absolute;z-index:3;background:#fff;color:var(--ink);border-radius:16px;padding:9px 14px;font-size:11px;font-weight:800;box-shadow:0 12px 26px rgba(0,0,0,.3);animation:float2 4s ease-in-out infinite}
+.hero-chip.c1{left:5%;top:22%}.hero-chip.c2{left:38%;bottom:12%;animation-delay:-2s}
+@keyframes float2{50%{transform:translateY(-8px)}}
+/* sections */
+.section{padding:24px 0 30px}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;gap:10px}
+.section-title h2{font-size:23px;margin:6px 0 0;font-weight:900;color:var(--navy)}.section-title p{font-size:12px;color:var(--muted);margin:4px 0 0}
+.en-label{font-size:11px;background:var(--grad);color:#fff;border-radius:20px;padding:6px 13px;direction:ltr;display:inline-block;font-weight:700}
+.more{background:#fff;color:var(--blue);border:2px solid var(--blue);padding:8px 16px;border-radius:30px;font-size:12px;font-weight:800;white-space:nowrap}.more:hover{background:var(--blue);color:#fff}
+/* categories */
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.category{border-radius:24px;overflow:hidden;position:relative;height:230px;color:#fff;box-shadow:var(--shadow);transition:.3s;display:flex;align-items:flex-end;background:#222}
+.category:hover{transform:translateY(-6px)}
+.category img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:.5s}.category:hover img{transform:scale(1.1)}
+.category:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 25%,var(--c1) 100%);opacity:.95}
+.category .cinfo{position:relative;z-index:2;padding:18px;width:100%}
+.category b{font-size:18px;display:block;font-weight:900}.category small{font-size:11px;opacity:.9}
+.category .catlink{display:inline-flex;margin-top:10px;background:#fff;color:var(--c2);padding:7px 14px;border-radius:30px;font-size:11px;font-weight:800}
+.category .emoji{position:absolute;top:14px;right:14px;z-index:2;width:46px;height:46px;border-radius:15px;background:rgba(255,255,255,.95);display:grid;place-items:center;font-size:24px}
+/* brands */
+.brands{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.brand-card{border-radius:22px;min-height:120px;padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;box-shadow:var(--shadow);transition:.25s;gap:6px}
+.brand-card:hover{transform:translateY(-5px) scale(1.02)}
+.brand-card .brandlogo{font-size:28px;font-weight:900;direction:ltr;letter-spacing:1px}.brand-card strong{font-size:13px}.brand-card span{font-size:10px;opacity:.85}
+.b1{background:linear-gradient(135deg,#0b1020,#2a3a78)}.b2{background:linear-gradient(135deg,#e2231a,#8f0f0a)}.b3{background:linear-gradient(135deg,#0070d1,#00308f)}.b4{background:linear-gradient(135deg,#107c10,#0a4a0a)}
+/* promo */
+.promo-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.promo-card{height:260px;border-radius:26px;overflow:hidden;position:relative;padding:28px;color:#fff;display:flex;align-items:center;box-shadow:var(--shadow)}
+.promo-card.p1{background:linear-gradient(125deg,#1f4fff,#6a2cff)}.promo-card.p2{background:linear-gradient(125deg,#ff6a1f,#ff2e63)}
+.promo-card h3{font-size:25px;line-height:1.55;margin:0 0 8px;max-width:230px;font-weight:900;position:relative;z-index:2}
+.promo-card p{font-size:12px;opacity:.92;max-width:220px;line-height:1.9;position:relative;z-index:2;margin:0}
+.promo-card a{display:inline-block;background:#fff;color:var(--ink);padding:9px 18px;border-radius:25px;font-size:12px;margin-top:12px;font-weight:800;position:relative;z-index:2}
+.promo-card img{position:absolute;left:0;top:0;width:52%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(to right,#000 55%,transparent);mask-image:linear-gradient(to right,#000 55%,transparent)}
+/* filters */
+.filters{display:flex;gap:9px;overflow:auto;scrollbar-width:none;padding:2px 0 16px}.filters::-webkit-scrollbar{display:none}
+.chip{background:#fff;color:#2b3550;padding:10px 18px;border-radius:30px;font-size:12px;font-weight:800;border:2px solid var(--line);white-space:nowrap;transition:.2s}.chip:hover{border-color:var(--blue);color:var(--blue)}.chip.active{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 8px 18px rgba(31,79,255,.4)}
+/* products */
+.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.product{min-width:0;background:#fff;border-radius:24px;padding:12px;box-shadow:0 8px 24px rgba(20,40,120,.1);border:1px solid var(--line);transition:.3s}
+.product:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#b9c8ff}
+.product.hide{display:none}
+.product-img{height:200px;border-radius:18px;background:linear-gradient(145deg,#dfe8ff,#f0e8ff);position:relative;overflow:hidden;display:grid;place-items:center}
+.product-img img{width:100%;height:100%;object-fit:cover;transition:.4s;position:absolute;inset:0}.product:hover .product-img img{transform:scale(1.08)}
+.fallback{font-size:64px}
+.sale{position:absolute;right:10px;top:10px;z-index:2;background:var(--orange);color:#fff;border-radius:20px;padding:5px 11px;font-size:10px;font-weight:800}
+.sale.blue{background:var(--blue)}.sale.green{background:var(--green)}.sale.violet{background:var(--violet)}
+.off{position:absolute;left:10px;top:10px;z-index:2;background:#ff2e63;color:#fff;border-radius:12px;padding:4px 8px;font-size:10px;font-weight:900}
+.fav{position:absolute;left:10px;bottom:10px;z-index:2;width:34px;height:34px;border-radius:50%;background:#fff;color:#9aa4bd;font-size:17px;display:grid;place-items:center;box-shadow:0 4px 10px rgba(0,0,0,.18)}.fav.on{color:#ff2e63}
+.product-meta{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:11px;margin:12px 4px 4px;font-weight:600}
+.rating{color:#f59e0b;font-weight:800}
+.product h3{font-size:13px;line-height:1.8;margin:4px 4px 8px;min-height:47px;font-weight:700;color:var(--ink)}
+.specs{display:flex;flex-wrap:wrap;gap:5px;margin:0 4px 12px}.specs i{font-style:normal;background:#eaf0ff;color:var(--blue-d);font-size:9.5px;font-weight:700;padding:4px 8px;border-radius:8px}
+.price-row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 4px 4px}
+.price{font-size:14px;font-weight:900;color:var(--navy);white-space:nowrap}.oldprice{display:block;font-size:10px;color:#9aa4bd;text-decoration:line-through;font-weight:500}
+.buy{width:46px;height:46px;border-radius:15px;background:var(--grad);color:#fff;font-size:20px;box-shadow:0 8px 18px rgba(31,79,255,.4);transition:.2s}.buy:hover{transform:scale(1.1) rotate(-6deg)}
+/* deal strip */
+.deal{background:linear-gradient(120deg,#0b1020,#1f3ccf);border-radius:28px;color:#fff;padding:30px 5%;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;box-shadow:var(--shadow)}
+.deal h3{margin:0;font-size:24px;font-weight:900}.deal h3 em{font-style:normal;color:var(--yellow)}.deal p{margin:6px 0 0;font-size:12px;color:#c5d0f2}
+.timer{display:flex;gap:10px;direction:ltr}.timer div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:10px 14px;text-align:center;min-width:64px}.timer b{display:block;font-size:24px;font-weight:900;color:var(--yellow)}.timer span{font-size:10px;color:#c5d0f2}
+/* benefits */
+.benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:20px 0 45px}
+.benefit{display:flex;align-items:center;gap:13px;background:#fff;border-radius:22px;padding:16px;box-shadow:0 8px 24px rgba(20,40,120,.09);border:1px solid var(--line)}
+.benefit-icon{width:60px;height:60px;border-radius:20px;color:#fff;display:grid;place-items:center;font-size:28px;flex-shrink:0}
+.benefit:nth-child(1) .benefit-icon{background:var(--grad)}.benefit:nth-child(2) .benefit-icon{background:linear-gradient(135deg,#12b76a,#0a7c47)}.benefit:nth-child(3) .benefit-icon{background:var(--grad2)}.benefit:nth-child(4) .benefit-icon{background:linear-gradient(135deg,#ffc21a,#ff8a00)}
+.benefit b{font-size:14px;line-height:1.7}.benefit p{font-size:11px;line-height:1.8;color:var(--muted);margin:2px 0 0}
+/* footer */
+.footer{background:var(--navy);color:#fff;padding:40px 0 115px}
+.footgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:30px}.footer h3{font-size:15px;margin:0 0 12px;color:#fff}.footer .logo{color:#fff}
+.footer p,.footer a{font-size:12px;line-height:2.2;color:#aeb9d8;display:block;margin:0}.footer a:hover{color:var(--yellow)}
+.copyright{text-align:center;color:#8591b3;font-size:11px;border-top:1px solid #243058;padding-top:16px;margin-top:24px}
+/* bottom nav */
+.bottomnav{position:fixed;z-index:40;bottom:13px;left:50%;transform:translateX(-50%);width:min(760px,94%);height:74px;border-radius:50px;background:rgba(11,16,32,.94);backdrop-filter:blur(18px);box-shadow:0 14px 40px rgba(11,16,32,.5);display:flex;align-items:center;justify-content:space-around;padding:0 8px}
+.navitem{flex:1;text-align:center;color:#a8b3d3;font-size:10px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0;border-radius:30px;transition:.2s}
+.navitem .navicon{font-size:23px;line-height:1.2}.navitem.active{color:#fff;background:var(--grad);box-shadow:0 6px 16px rgba(31,79,255,.55)}
+.toast{position:fixed;z-index:60;bottom:105px;left:50%;transform:translate(-50%,15px);background:var(--navy);color:#fff;border-radius:30px;padding:12px 20px;font-size:12px;font-weight:700;opacity:0;transition:.25s;pointer-events:none;border:1px solid #3b4d9a}.toast.show{opacity:1;transform:translate(-50%,0)}
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:.7s}.rv.in{opacity:1;transform:none}
+@media(max-width:900px){.desktoplinks,.searchbox{display:none}.menu-toggle{display:grid}.categories{grid-template-columns:repeat(2,1fr)}.product-grid{grid-template-columns:repeat(2,1fr)}.brands{grid-template-columns:repeat(2,1fr)}.benefits{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.topbar{display:none}.headrow{height:66px}.logo{font-size:19px}.logoicon{width:40px;height:40px}.stories{padding:18px 0 4px}.storyrow{gap:14px}.story{flex-basis:78px}.storypic{width:70px;height:70px}
+.hero-slide{min-height:330px;padding:26px 20px;border-radius:24px;align-items:flex-start}.hero-copy{max-width:100%}.hero h1{font-size:27px}.hero p{font-size:11px;max-width:70%}.hero-art{width:62%;height:48%;left:-6%;bottom:0;top:auto}.hero-chip{display:none}.hero-stats{gap:16px;margin-top:16px}.hero-stats div b{font-size:17px}.cta.ghost{display:none}
+.section{padding:16px 0 22px}.section-title h2{font-size:19px}.categories{gap:10px}.category{height:180px;border-radius:20px}.category b{font-size:15px}.category small{font-size:10px}.category .catlink{display:none}
+.brands{gap:10px}.brand-card{min-height:96px}.brand-card .brandlogo{font-size:22px}
+.promo-grid{grid-template-columns:1fr;gap:12px}.promo-card{height:210px}.promo-card h3{font-size:21px}
+.product-grid{gap:12px}.product{padding:9px;border-radius:20px}.product-img{height:150px}.product h3{font-size:11.5px;min-height:42px}.price{font-size:12px}.buy{width:40px;height:40px}.specs i{font-size:9px}
+.deal{padding:22px 20px}.deal h3{font-size:19px}.timer div{min-width:52px;padding:8px 10px}.timer b{font-size:19px}
+.benefits{gap:10px}.benefit{padding:12px;gap:9px;align-items:flex-start;flex-direction:column}.benefit-icon{width:50px;height:50px;font-size:23px;border-radius:16px}.benefit b{font-size:12px}.benefit p{font-size:10px}
+.footgrid{grid-template-columns:1fr 1fr}.footgrid>div:first-child{grid-column:1/-1}.footer{padding-bottom:115px}.bottomnav{height:70px;bottom:9px}.navitem{font-size:9px}.navitem .navicon{font-size:21px}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="container"><span>🚚 ارسال به سراسر کشور | <b>خرید مطمئن از سان استوک</b></span><span>پشتیبانی و مشاوره خرید: هر روز</span></div></div>
+<header class="header"><div class="container headrow">
+<a href="#home" class="logo"><span class="logoicon">س</span><span>سان استوک<small>فروشگاه تخصصی دیجیتال</small></span></a>
+<nav class="desktoplinks"><a href="#home">خانه</a><a href="#categories">دسته‌بندی‌ها</a><a href="#products">فروشگاه</a><a href="#brands">برندها</a><a href="#contact">تماس با ما</a></nav>
+<label class="searchbox"><span>⌕</span><input id="q" placeholder="جستجوی لپ‌تاپ، کنسول، هدست..." oninput="filterNow()"></label>
+<div class="headtools"><button class="tool menu-toggle" onclick="document.getElementById('products').scrollIntoView()">⌕</button><button class="tool cart" onclick="toast('سبد خرید شما آماده ثبت سفارش است')">🛒<span class="count" id="count">۰</span></button></div>
+</div></header>
+<div class="notice">🔥 <b>پیشنهادهای ویژه سان استوک</b> | تا ۲۰٪ تخفیف روی لپ‌تاپ‌ها و کنسول‌های منتخب</div>
+
+<main id="home">
+<section class="stories container"><div class="storyrow">
+<button class="story" onclick="pick('all')"><div class="storypic"><span>🔥</span></div><label>پیشنهاد ویژه</label></button>
+<button class="story" onclick="pick('laptop')"><div class="storypic"><span>💻</span></div><label>لپ‌تاپ</label></button>
+<button class="story" onclick="pick('console')"><div class="storypic"><span>🎮</span></div><label>کنسول بازی</label></button>
+<button class="story" onclick="pick('gear')"><div class="storypic"><span>🎧</span></div><label>گیمینگ</label></button>
+<button class="story" onclick="pick('pc')"><div class="storypic"><span>🖥️</span></div><label>کامپیوتر</label></button>
+<button class="story" onclick="toast('نظرات مشتریان به‌زودی')"><div class="storypic"><span>💬</span></div><label>رضایت مشتری</label></button>
+</div></section>
+
+<section class="hero container"><div class="hero-slide">
+<div class="hero-copy"><span class="hero-tag">⚡ قدرت، سرعت، هیجان</span><h1>لپ‌تاپ‌های <em>گیمینگ</em><br>برای حرفه‌ای‌ها</h1><p>قدرت پردازش بالا، طراحی جذاب و تجربه‌ای روان برای کار و بازی. اصل، با ضمانت و ارسال سریع.</p>
+<a class="cta" href="#products">مشاهده محصولات ←</a><a class="cta ghost" href="#categories">دسته‌بندی‌ها</a>
+<div class="hero-stats"><div><b>+۵۰۰</b><span>محصول موجود</span></div><div><b>۲۴/۷</b><span>پشتیبانی</span></div><div><b>۱۰۰٪</b><span>ضمانت اصالت</span></div></div></div>
+<div class="hero-chip c1">⭐ امتیاز ۴.۹ از مشتریان</div><div class="hero-chip c2">🚚 ارسال سریع</div>
+<div class="hero-art"><img src="https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=1000&q=85" alt="لپ‌تاپ گیمینگ" onerror="this.style.display='none'"></div>
+</div></section>
+
+<section class="section container rv" id="categories"><div class="section-title"><div><span class="en-label">Categories</span><h2>دسته‌بندی محصولات</h2><p>محصول موردنظرت رو سریع پیدا کن</p></div></div><div class="categories">
+<a class="category" style="--c1:#0f2fb8;--c2:#1f4fff" href="#products" onclick="pick('laptop')"><img src="https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?auto=format&fit=crop&w=700&q=80" alt="لپ‌تاپ" onerror="this.remove()"><span class="emoji">💻</span><div class="cinfo"><b>لپ‌تاپ</b><small>گیمینگ، دانشجویی و حرفه‌ای</small><br><span class="catlink">مشاهده محصولات ←</span></div></a>
+<a class="category" style="--c1:#5a1fd1;--c2:#6a2cff" href="#products" onclick="pick('console')"><img src="https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?auto=format&fit=crop&w=700&q=80" alt="کنسول بازی" onerror="this.remove()"><span class="emoji">🎮</span><div class="cinfo"><b>کنسول بازی</b><small>PlayStation و Xbox</small><br><span class="catlink">مشاهده محصولات ←</span></div></a>
+<a class="category" style="--c1:#c2410c;--c2:#ff6a1f" href="#products" onclick="pick('pc')"><img src="https://images.unsplash.com/photo-1587831990711-23ca6441447b?auto=format&fit=crop&w=700&q=80" alt="کامپیوتر" onerror="this.remove()"><span class="emoji">🖥️</span><div class="cinfo"><b>کامپیوتر و مانیتور</b><small>سیستم‌های قدرتمند و نمایشگر</small><br><span class="catlink">مشاهده محصولات ←</span></div></a>
+<a class="category" style="--c1:#0a7c47;--c2:#12b76a" href="#products" onclick="pick('gear')"><img src="https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?auto=format&fit=crop&w=700&q=80" alt="لوازم جانبی" onerror="this.remove()"><span class="emoji">🎧</span><div class="cinfo"><b>لوازم جانبی گیمینگ</b><small>هدست، موس، کیبورد و دسته</small><br><span class="catlink">مشاهده محصولات ←</span></div></a>
+</div></section>
+
+<section class="section container rv"><div class="promo-grid">
+<div class="promo-card p1"><div><h3>قدرت واقعی بازی رو تجربه کن!</h3><p>کنسول‌های بازی و تجهیزات حرفه‌ای برای لحظه‌های هیجان‌انگیز</p><a href="#products" onclick="pick('console')">مشاهده کن ←</a></div><img src="https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?auto=format&fit=crop&w=700&q=80" alt="کنسول بازی" onerror="this.remove()"></div>
+<div class="promo-card p2"><div><h3>لپ‌تاپ مناسب کار تو</h3><p>از استفاده روزمره تا پردازش‌های سنگین، انتخاب مناسب خودت رو پیدا کن</p><a href="#products" onclick="pick('laptop')">مشاهده کن ←</a></div><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=700&q=80" alt="لپ‌تاپ" onerror="this.remove()"></div>
+</div></section>
+
+<section class="section container" id="products"><div class="section-title"><div><span class="en-label">Latest Products</span><h2>آخرین محصولات</h2><p>محصولات منتخب فروشگاه سان استوک</p></div></div>
+<div class="filters" id="filters">
+<button class="chip active" data-f="all" onclick="pick('all')">همه</button>
+<button class="chip" data-f="laptop" onclick="pick('laptop')">💻 لپ‌تاپ</button>
+<button class="chip" data-f="console" onclick="pick('console')">🎮 کنسول</button>
+<button class="chip" data-f="pc" onclick="pick('pc')">🖥️ کامپیوتر و مانیتور</button>
+<button class="chip" data-f="gear" onclick="pick('gear')">🎧 لوازم گیمینگ</button>
+</div>
+<div class="product-grid" id="grid"></div></section>
+
+<section class="section container rv"><div class="deal"><div><h3>⏰ فروش ویژه <em>آخر هفته</em></h3><p>تا پایان تایمر روی محصولات منتخب تخفیف ویژه بگیر</p></div>
+<div class="timer"><div><b id="th">۰۰</b><span>ساعت</span></div><div><b id="tm">۰۰</b><span>دقیقه</span></div><div><b id="ts">۰۰</b><span>ثانیه</span></div></div>
+<a class="cta" href="#products">خرید با تخفیف ←</a></div></section>
+
+<section class="section container rv" id="brands"><div class="section-title"><div><span class="en-label">Popular Brands</span><h2>برندهای محبوب</h2><p>از برندهای معتبر انتخاب کن</p></div></div><div class="brands">
+<div class="brand-card b1"><div class="brandlogo">ASUS</div><strong>ایسوس</strong><span>لپ‌تاپ و تجهیزات گیمینگ</span></div>
+<div class="brand-card b2"><div class="brandlogo">Lenovo</div><strong>لنوو</strong><span>لپ‌تاپ‌های حرفه‌ای</span></div>
+<div class="brand-card b3"><div class="brandlogo">SONY</div><strong>سونی</strong><span>کنسول و سرگرمی</span></div>
+<div class="brand-card b4"><div class="brandlogo">XBOX</div><strong>مایکروسافت</strong><span>Xbox و تجهیزات</span></div>
+</div></section>
+
+<section class="container benefits rv"><div class="benefit"><div class="benefit-icon">🎧</div><div><b>پشتیبانی ۲۴/۷</b><p>همیشه در کنار شما</p></div></div><div class="benefit"><div class="benefit-icon">✔</div><div><b>ضمانت اصالت</b><p>با ضمانت معتبر</p></div></div><div class="benefit"><div class="benefit-icon">📦</div><div><b>ضمانت بازگشت</b><p>طبق شرایط فروشگاه</p></div></div><div class="benefit"><div class="benefit-icon">🚚</div><div><b>ارسال سریع</b><p>به سراسر کشور</p></div></div></section>
+</main>
+
+<footer class="footer" id="contact"><div class="container"><div class="footgrid"><div><h3 class="logo">سان استوک</h3><p>فروشگاه تخصصی لپ‌تاپ، کنسول بازی و تجهیزات دیجیتال. همراه شما برای یک انتخاب هوشمندانه.</p></div><div><h3>دسترسی سریع</h3><a href="#categories">دسته‌بندی‌ها</a><a href="#products">آخرین محصولات</a><a href="#brands">برندهای محبوب</a></div><div><h3>ارتباط با ما</h3><p>شماره تماس: پس از دریافت از فروشگاه تکمیل شود</p><p>ساعت پاسخ‌گویی: همه‌روزه</p><p>آدرس: اطلاعات فروشگاه</p></div></div><div class="copyright">© تمامی حقوق برای فروشگاه سان استوک محفوظ است.</div></div></footer>
+
+<nav class="bottomnav"><a class="navitem active" href="#home"><span class="navicon">⌂</span>خانه</a><a class="navitem" href="#categories"><span class="navicon">▤</span>دسته‌ها</a><a class="navitem" href="#products"><span class="navicon">🛍</span>فروشگاه</a><a class="navitem" href="#brands"><span class="navicon">★</span>برندها</a><a class="navitem" href="#contact"><span class="navicon">☎</span>تماس</a></nav>
+<div class="toast" id="toast"></div>
+
+<script>
+const fa=n=>new Intl.NumberFormat('fa-IR').format(n);
+const P=[
+{c:'laptop',t:'لپ‌تاپ گیمینگ ایسوس ROG Strix',m:'لپ‌تاپ گیمینگ',p:68900000,o:75900000,r:'۴.۸',b:'پیشنهاد ویژه',bc:'',s:['RTX 4060','Core i7','۱۶GB RAM','۱۴۴Hz'],i:'photo-1603302576837-37561b2e2302',e:'💻'},
+{c:'laptop',t:'لپ‌تاپ سبک و سریع برای کار و تحصیل',m:'لپ‌تاپ روزمره',p:39800000,o:0,r:'۴.۷',b:'جدید',bc:'green',s:['Core i5','۱۶GB RAM','SSD 512','FHD'],i:'photo-1525547719571-a2d4ac8945e2',e:'💻'},
+{c:'laptop',t:'لپ‌تاپ حرفه‌ای لنوو ThinkPad',m:'لپ‌تاپ اداری',p:54500000,o:58000000,r:'۴.۶',b:'پرفروش',bc:'blue',s:['Ryzen 7','۳۲GB RAM','SSD 1TB','۱۴ اینچ'],i:'photo-1496181133206-80ce9b88a853',e:'💻'},
+{c:'laptop',t:'لپ‌تاپ طراحی و مهندسی صفحه بزرگ',m:'لپ‌تاپ حرفه‌ای',p:82000000,o:89000000,r:'۴.۹',b:'ویژه طراحان',bc:'violet',s:['RTX 4070','۳۲GB RAM','OLED','۱۶ اینچ'],i:'photo-1593642632559-0c6d3fc62b89',e:'💻'},
+{c:'console',t:'کنسول بازی نسل جدید با حافظه پرسرعت',m:'کنسول بازی',p:32500000,o:35000000,r:'۴.۹',b:'پرفروش',bc:'blue',s:['SSD 825GB','4K','۱۲۰fps','Ray Tracing'],i:'photo-1606144042614-b2417e99c4e3',e:'🎮'},
+{c:'console',t:'کنسول بازی خانگی نسخه دیجیتال',m:'کنسول بازی',p:28900000,o:0,r:'۴.۷',b:'جدید',bc:'green',s:['SSD 1TB','4K','بدون دیسک'],i:'photo-1486401899868-0e435ed85128',e:'🎮'},
+{c:'console',t:'دسته بازی بی‌سیم با لرزش پیشرفته',m:'دسته بازی',p:3900000,o:4400000,r:'۴.۸',b:'تخفیف',bc:'',s:['بی‌سیم','باتری قوی','Haptic'],i:'photo-1592840496694-26d035b52b48',e:'🕹️'},
+{c:'pc',t:'کیس گیمینگ قدرتمند با نور RGB',m:'کامپیوتر',p:74000000,o:79000000,r:'۴.۸',b:'پیشنهاد ویژه',bc:'',s:['RTX 4060 Ti','Core i7','۳۲GB DDR5'],i:'photo-1587831990711-23ca6441447b',e:'🖥️'},
+{c:'pc',t:'مانیتور گیمینگ خمیده ۲۷ اینچ',m:'مانیتور',p:15800000,o:17500000,r:'۴.۶',b:'ویژه گیمینگ',bc:'violet',s:['۱۶۵Hz','QHD','۱ms'],i:'photo-1527443224154-c4a3942d3acf',e:'🖥️'},
+{c:'gear',t:'هدست گیمینگ با صدای فراگیر و میکروفون',m:'لوازم جانبی',p:3290000,o:3700000,r:'۴.۶',b:'ویژه گیمینگ',bc:'violet',s:['7.1 Surround','میکروفون','RGB'],i:'photo-1615663245857-ac93bb7c39e7',e:'🎧'},
+{c:'gear',t:'کیبورد مکانیکال RGB سوییچ آبی',m:'کیبورد',p:2450000,o:0,r:'۴.۵',b:'جدید',bc:'green',s:['Mechanical','RGB','Hot-swap'],i:'photo-1587829741301-dc798b83add3',e:'⌨️'},
+{c:'gear',t:'ماوس گیمینگ سبک با سنسور دقیق',m:'ماوس',p:1650000,o:1900000,r:'۴.۷',b:'تخفیف',bc:'',s:['۲۶۰۰۰ DPI','۶۰ گرم','بی‌سیم'],i:'photo-1527864550417-7fd91fc51a46',e:'🖱️'}
+];
+const grid=document.getElementById('grid');
+grid.innerHTML=P.map((x,k)=>{
+ const off=x.o?Math.round((1-x.p/x.o)*100):0;
+ return `<article class="product" data-c="${x.c}" data-t="${x.t} ${x.m}"><div class="product-img"><span class="fallback">${x.e}</span><img loading="lazy" src="https://images.unsplash.com/${x.i}?auto=format&fit=crop&w=600&q=80" alt="${x.t}" onerror="this.remove()"><span class="sale ${x.bc}">${x.b}</span>${off?`<span class="off">٪${fa(off)}</span>`:''}<button class="fav" onclick="fav(this)">♥</button></div>
+ <div class="product-meta"><span>${x.m}</span><span class="rating">★ ${x.r}</span></div><h3>${x.t}</h3>
+ <div class="specs">${x.s.map(s=>`<i>${s}</i>`).join('')}</div>
+ <div class="price-row"><div>${x.o?`<span class="oldprice">${fa(x.o)}</span>`:''}<span class="price">${fa(x.p)} تومان</span></div><button class="buy" onclick="add()">🛒</button></div></article>`}).join('');
+let cur='all',n=0,timer;
+function pick(f){cur=f;document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('active',c.dataset.f===f));filterNow();document.getElementById('products').scrollIntoView({behavior:'smooth'})}
+function filterNow(){const q=document.getElementById('q').value.trim();document.querySelectorAll('.product').forEach(p=>{const ok=(cur==='all'||p.dataset.c===cur)&&(!q||p.dataset.t.includes(q));p.classList.toggle('hide',!ok)})}
+function fav(b){b.classList.toggle('on');toast(b.classList.contains('on')?'به علاقه‌مندی‌ها اضافه شد':'از علاقه‌مندی‌ها حذف شد')}
+function toast(s){const x=document.getElementById('toast');x.textContent=s;x.classList.add('show');clearTimeout(timer);timer=setTimeout(()=>x.classList.remove('show'),2200)}
+function add(){n++;document.getElementById('count').textContent=fa(n);toast('محصول به سبد خرید اضافه شد')}
+document.querySelectorAll('.navitem').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('.navitem').forEach(x=>x.classList.remove('active'));a.classList.add('active')}));
+/* countdown */
+let end=Date.now()+1000*60*60*14+1000*60*37;
+setInterval(()=>{let d=Math.max(0,end-Date.now());const h=Math.floor(d/36e5),m=Math.floor(d%36e5/6e4),s=Math.floor(d%6e4/1e3);th.textContent=fa(String(h).padStart(2,'0'));tm.textContent=fa(String(m).padStart(2,'0'));ts.textContent=fa(String(s).padStart(2,'0'))},1000);
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body></html>
